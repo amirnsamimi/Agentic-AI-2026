@@ -19,12 +19,14 @@ from .schema import (
     INTENTS,
     REQUIRED_FIELDS,
     ContextLimitExceeded,
+    IntakeAccepted,
     IntakeOutcome,
     IntakeRecord,
     IntakeRejected,
     ModelIntake,
     PromptBuild,
 )
+from .tokens import message_tokens
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*\n?(.*?)\n?```\s*$", re.DOTALL | re.IGNORECASE)
 
@@ -111,12 +113,47 @@ def validate_intake(parsed: ModelIntake, message: str) -> IntakeRecord:
 def build_prompt(system_prompt: str, message: str, history: list[dict] | tuple = (),
                  max_input_tokens: int = MAX_INPUT_TOKENS) -> PromptBuild | ContextLimitExceeded:
     """System prompt + the most recent history that fits + the user message, within the budget."""
-    # TODO: step 4
-    raise NotImplementedError
+    system_msg = {"role": "system", "content": system_prompt}
+    user_msg = {"role": "user", "content": message}
+    history_list = list(history)
+
+    base_messages = [system_msg, user_msg]
+    base_tokens = message_tokens(base_messages)
+    if base_tokens > max_input_tokens:
+        return ContextLimitExceeded(required_tokens=base_tokens, limit=max_input_tokens)
+
+    # Keep the newest contiguous suffix of history that still fits.
+    kept_from = len(history_list)
+    for index in range(len(history_list) - 1, -1, -1):
+        candidate = [system_msg, *history_list[index:], user_msg]
+        if message_tokens(candidate) <= max_input_tokens:
+            kept_from = index
+        else:
+            break
+
+    kept = history_list[kept_from:]
+    messages = [system_msg, *kept, user_msg]
+    return PromptBuild(
+        messages=messages,
+        input_tokens=message_tokens(messages),
+        kept_history=len(kept),
+        dropped_history=kept_from,
+    )
 
 
 def run_intake(client, system_prompt: str, message: str, *, case_id: str, prompt_version: str,
                history: list[dict] | tuple = ()) -> tuple[IntakeOutcome, object | None]:
     """Build the prompt, call the model once and turn the answer into an outcome."""
-    # TODO: step 4
-    raise NotImplementedError
+    built = build_prompt(system_prompt, message, history)
+    if isinstance(built, ContextLimitExceeded):
+        return built, None
+
+    call = client.complete(
+        built.messages,
+        case_id=case_id,
+        prompt_version=prompt_version,
+    )
+    parsed = parse_model_output(call.text)
+    if isinstance(parsed, ModelIntake):
+        return IntakeAccepted(record=validate_intake(parsed, message)), call
+    return parsed, call
