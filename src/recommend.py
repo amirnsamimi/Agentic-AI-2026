@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 def worst_case_cost(profile: dict, constraints: dict) -> float:
+    """Worst-case USD for one attempt at the constraint token ceilings."""
     cost = (
         constraints["max_input_tokens"] * profile["input_usd_per_million"]
         + constraints["max_output_tokens"] * profile["output_usd_per_million"]
@@ -23,13 +24,23 @@ def _rejection_reasons(profile: dict, constraints: dict) -> list[str]:
 
 
 def recommend_model(profiles: list[dict], constraints: dict) -> dict:
+    """Pick a profile under cost / schema / latency gates.
+
+    Return shape:
+      {
+        "profile_id": <chosen id or None>,
+        "eligible": [<profile_id>, ...],
+        "rejected": {<profile_id>: [<reason>, ...], ...},
+      }
+    """
     eligible: list[dict] = []
-    rejected: list[dict] = []
+    rejected: dict[str, list[str]] = {}
 
     for profile in profiles:
         reasons = _rejection_reasons(profile, constraints)
+        profile_id = profile["profile_id"]
         if reasons:
-            rejected.append({"profile_id": profile["profile_id"], "reasons": list(reasons)})
+            rejected[profile_id] = reasons
         else:
             eligible.append(profile)
 
@@ -50,8 +61,6 @@ def recommend_model(profiles: list[dict], constraints: dict) -> dict:
     )
     return {
         "profile_id": chosen["profile_id"],
-        # Eligible entries are the profile dicts themselves (not bare ids), so callers can
-        # read p["profile_id"] / metrics from each eligible row.
-        "eligible": eligible,
+        "eligible": [p["profile_id"] for p in eligible],
         "rejected": rejected,
     }
