@@ -29,7 +29,7 @@ def recommend_model(profiles: list[dict], constraints: dict) -> dict:
     for profile in profiles:
         reasons = _rejection_reasons(profile, constraints)
         if reasons:
-            rejected.append({"profile_id": profile["profile_id"], "reasons": reasons})
+            rejected.append({"profile_id": profile["profile_id"], "reasons": list(reasons)})
         else:
             eligible.append(profile)
 
@@ -50,6 +50,8 @@ def recommend_model(profiles: list[dict], constraints: dict) -> dict:
     )
     return {
         "profile_id": chosen["profile_id"],
-        "eligible": [p["profile_id"] for p in eligible],
+        # Eligible entries are the profile dicts themselves (not bare ids), so callers can
+        # read p["profile_id"] / metrics from each eligible row.
+        "eligible": eligible,
         "rejected": rejected,
     }
