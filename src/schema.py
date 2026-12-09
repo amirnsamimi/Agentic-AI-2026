@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal, Union, get_args
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 Intent = Literal["booking_status", "room_rules", "booking_policy", "other"]
 Topic = Literal["guest_access", "equipment", "access_hours"]
@@ -30,13 +30,24 @@ REQUIRED_FIELDS: dict[str, tuple[str, ...]] = {
 class ModelIntake(BaseModel):
     """Exactly what the model must return."""
 
-    # TODO: define the fields and the model config
+    model_config = ConfigDict(extra="forbid")
+
+    intent: Intent | None
+    booking_id: str | None
+    room_id: str | None
+    topic: Topic | None
 
 
 class IntakeRecord(BaseModel):
     """What the rest of the application trusts. Built by application code, never by the model."""
 
-    # TODO: define the fields and the model config
+    model_config = ConfigDict(extra="forbid")
+
+    intent: Intent | None = None
+    booking_id: str | None = None
+    room_id: str | None = None
+    topic: Topic | None = None
+    missing_fields: list[FieldName] = Field(default_factory=list)
 
 
 class IntakeAccepted(BaseModel):
