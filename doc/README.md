@@ -12,4 +12,4 @@ How to complete Quera exam 1 in this repo. Agents must also obey `.cursor/rules/
 | [05-project-structure.md](05-project-structure.md) | Tree: provided vs student files, data/prompts/tests |
 | [06-code-guidelines.md](06-code-guidelines.md) | Libraries + coding norms (rule #1 Persian statement) |
 
-**Project root for this exercise:** `Agentic-AI-2026/` (Quera name: structured-intake).
+**Project root for this exercise:** `rezervchi/` (Quera name: structured-intake).

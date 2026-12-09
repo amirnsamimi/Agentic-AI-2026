@@ -1,6 +1,6 @@
 # Project structure (structured-intake)
 
-Repo layout (this workspace is named `Agentic-AI-2026/`; Quera calls the exercise structured-intake):
+Repo layout (this workspace is named `rezervchi/`; Quera calls the exercise structured-intake):
 
 ```
 structured-intake

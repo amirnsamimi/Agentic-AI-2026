@@ -3,7 +3,7 @@
 ## Setup
 
 ```bash
-cd /Users/amir/Documents/invitations/Agentic-AI-2026
+cd /Users/amir/Documents/invitations/rezervchi
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
