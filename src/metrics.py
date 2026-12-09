@@ -23,21 +23,22 @@ def score_row(case_id: str, outcome, expected: dict | None) -> RowScore:
     if expected is None:
         return RowScore(case_id, schema_valid, None, None, None)
 
-    intent_match: bool | None = None
-    id_match: bool | None = None
+    # Labelled rows always get boolean intent/id matches. A rejected/over-budget outcome
+    # cannot match the label, so both are False (not None); None is reserved for unlabelled.
     if schema_valid:
         record = outcome.record
-        intent_match = record.intent == expected.get("intent")
-        id_match = (
+        intent_match: bool | None = record.intent == expected.get("intent")
+        id_match: bool | None = (
             record.booking_id == expected.get("booking_id")
             and record.room_id == expected.get("room_id")
         )
-        predicted_positive = bool(record.missing_fields)
+        predicted_positive = len(record.missing_fields) > 0
     else:
+        intent_match = False
+        id_match = False
         predicted_positive = False
 
-    expected_missing = expected.get("missing_fields") or []
-    actual_positive = bool(expected_missing)
+    actual_positive = bool(expected.get("missing_fields"))
 
     if predicted_positive and actual_positive:
         clarification = "tp"
@@ -64,10 +65,15 @@ def summarize(scores: list[RowScore]) -> dict:
 
     schema_validity = _rate(sum(1 for s in scores if s.schema_valid), n)
 
-    intent_known = [s for s in labelled_scores if s.intent_match is not None]
-    id_known = [s for s in labelled_scores if s.id_match is not None]
-    intent_accuracy = _rate(sum(1 for s in intent_known if s.intent_match), len(intent_known))
-    id_accuracy = _rate(sum(1 for s in id_known if s.id_match), len(id_known))
+    # Intent/id rates over all labelled rows (rejects count as non-matches via False).
+    intent_accuracy = _rate(
+        sum(1 for s in labelled_scores if s.intent_match),
+        labelled,
+    )
+    id_accuracy = _rate(
+        sum(1 for s in labelled_scores if s.id_match),
+        labelled,
+    )
 
     tp = sum(1 for s in labelled_scores if s.clarification == "tp")
     fp = sum(1 for s in labelled_scores if s.clarification == "fp")
