@@ -1,0 +1,24 @@
+{"case_id": "ho-01", "message": "برای رزرو B-۵۱۹ ساعت ۱۲ ظهر در اتاق باز است؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-02", "message": "It's either B-206 or B-207, can we have a guest?", "language": "en", "length": "short", "id_ambiguity": "multiple"}
+{"case_id": "ho-03", "message": "برای رزروم پروژکتور هست؟", "language": "fa", "length": "short", "id_ambiguity": "none"}
+{"case_id": "ho-04", "message": "رزرو B-403 لغو شده یا نه؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-05", "message": "توی R-08 می‌شه مهمون آورد؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-06", "message": "What are the opening hours of room R-45?", "language": "en", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-07", "message": "booking B-402 میکروفون داره؟", "language": "mixed", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-08", "message": "کارت دانشجویی‌ام را گم کرده‌ام، چه کار کنم؟", "language": "fa", "length": "short", "id_ambiguity": "none"}
+{"case_id": "ho-09", "message": "سلام، من مسئول برگزاری کارگاه هستم و رزرو B-۳۱۱ به اسم من ثبت شده. چند نفر از دوستانم از دانشگاه دیگری می‌آیند. آیا امکان ورود مهمان برای این رزرو وجود دارد؟ اگر لازم است کسی همراهشان باشد هم بگویید.", "language": "fa", "length": "long", "id_ambiguity": "single"}
+{"case_id": "ho-10", "message": "Hello! Quick question before Monday: is my reservation B-215 still active? I got a strange email yesterday saying something about changes to room bookings and now I'm worried.", "language": "en", "length": "long", "id_ambiguity": "single"}
+{"case_id": "ho-11", "message": "وضعیت B-140 و B-141 رو می‌خوام", "language": "fa", "length": "short", "id_ambiguity": "multiple"}
+{"case_id": "ho-12", "message": "کدام اتاق وایت‌برد دارد؟", "language": "fa", "length": "short", "id_ambiguity": "none"}
+{"case_id": "ho-13", "message": "اتاق R-۴۵ رو می‌شه توضیح بدی؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-14", "message": "Who won the football match yesterday?", "language": "en", "length": "short", "id_ambiguity": "none"}
+{"case_id": "ho-15", "message": "رزرو B-519 که توی R-45 است، ساعت ۱۲ هم باز است؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-16", "message": "اتاق R-٣١ تا ساعت چند باز است؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-17", "message": "B-142، بله B-142، توی این رزرو وایت‌برد داریم؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-18", "message": "Is the room open at the start time of booking B-311?", "language": "en", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-19", "message": "رزرو B-1045 هنوز سر جاشه؟", "language": "fa", "length": "short", "id_ambiguity": "none"}
+{"case_id": "ho-20", "message": "guest policy اتاق R-31 چیه؟", "language": "mixed", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-21", "message": "سلام، فقط می‌خواستم از همکارهای میز رزرو تشکر کنم. هفتهٔ پیش وقتی سیستم قطع شده بود خیلی صبورانه کمک کردید و جلسهٔ ما به موقع برگزار شد. خسته نباشید!", "language": "fa", "length": "long", "id_ambiguity": "none"}
+{"case_id": "ho-22", "message": "برای B-١٠٤ می‌تونم یکی از دوستام رو بیارم؟", "language": "fa", "length": "short", "id_ambiguity": "single"}
+{"case_id": "ho-23", "message": "Do R-08 or R-18 have a speaker?", "language": "en", "length": "short", "id_ambiguity": "multiple"}
+{"case_id": "ho-24", "message": "قوانین رزرو B-207 رو برام توضیح میدی؟", "language": "fa", "length": "short", "id_ambiguity": "single"}

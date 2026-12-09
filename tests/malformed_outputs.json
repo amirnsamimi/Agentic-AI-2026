@@ -1,0 +1,122 @@
+[
+  {
+    "case_id": "mal-01",
+    "message": "میشه برای رزرو B-104 مهمون بیارم؟",
+    "raw_output": "{\"intent\": \"booking_policy\", \"booking_id\": \"B-1",
+    "expected": {
+      "kind": "rejected",
+      "reason": "invalid_json"
+    }
+  },
+  {
+    "case_id": "mal-02",
+    "message": "وضعیت رزرو B-206 چیه؟",
+    "raw_output": "رزرو B-206 لغو شده است.",
+    "expected": {
+      "kind": "rejected",
+      "reason": "invalid_json"
+    }
+  },
+  {
+    "case_id": "mal-03",
+    "message": "Can I bring a guest to booking B-140?",
+    "raw_output": "```json\n{\"intent\": \"booking_policy\", \"booking_id\": \"B-140\", \"room_id\": null, \"topic\": \"guest_access\"}\n```",
+    "expected": {
+      "kind": "accepted",
+      "record": {
+        "intent": "booking_policy",
+        "booking_id": "B-140",
+        "room_id": null,
+        "topic": "guest_access",
+        "missing_fields": []
+      }
+    }
+  },
+  {
+    "case_id": "mal-04",
+    "message": "اتاق R-17 چند نفر مهمان می‌پذیره؟",
+    "raw_output": "[{\"intent\": \"room_rules\", \"booking_id\": null, \"room_id\": \"R-17\", \"topic\": \"guest_access\"}]",
+    "expected": {
+      "kind": "rejected",
+      "reason": "schema_invalid"
+    }
+  },
+  {
+    "case_id": "mal-05",
+    "message": "رزرو B-207 رو لغو کن",
+    "raw_output": "{\"intent\": \"cancel_booking\", \"booking_id\": \"B-207\", \"room_id\": null, \"topic\": null}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "unsupported_intent"
+    }
+  },
+  {
+    "case_id": "mal-06",
+    "message": "وضعیت رزرو B-215 چیه؟",
+    "raw_output": "{\"booking_id\": \"B-215\", \"room_id\": null, \"topic\": null}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "schema_invalid"
+    }
+  },
+  {
+    "case_id": "mal-07",
+    "message": "وضعیت رزرو B-215 چیه؟",
+    "raw_output": "{\"intent\": \"booking_status\", \"booking_id\": \"B-215\", \"room_id\": null, \"topic\": null, \"confidence\": 0.9}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "schema_invalid"
+    }
+  },
+  {
+    "case_id": "mal-08",
+    "message": "وضعیت رزرو B-104 چیه؟",
+    "raw_output": "{\"intent\": \"booking_status\", \"booking_id\": 104, \"room_id\": null, \"topic\": null}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "schema_invalid"
+    }
+  },
+  {
+    "case_id": "mal-09",
+    "message": "اتاق R-17 مهمان می‌پذیره؟",
+    "raw_output": "{\"intent\": \"booking_policy\", \"booking_id\": \"R-17\", \"room_id\": null, \"topic\": \"guest_access\"}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "contradictory_fields"
+    }
+  },
+  {
+    "case_id": "mal-10",
+    "message": "پارکینگ اتاق R-17 کجاست؟",
+    "raw_output": "{\"intent\": \"room_rules\", \"booking_id\": null, \"room_id\": \"R-17\", \"topic\": \"parking\"}",
+    "expected": {
+      "kind": "rejected",
+      "reason": "schema_invalid"
+    }
+  },
+  {
+    "case_id": "mal-11",
+    "message": "میشه برای رزرو B-۱۰۴ مهمون بیارم؟",
+    "raw_output": "{\"intent\": \"booking_policy\", \"booking_id\": \"b-۱۰۴\", \"room_id\": null, \"topic\": \"guest_access\"}",
+    "expected": {
+      "kind": "accepted",
+      "record": {
+        "intent": "booking_policy",
+        "booking_id": "B-104",
+        "room_id": null,
+        "topic": "guest_access",
+        "missing_fields": []
+      }
+    }
+  },
+  {
+    "case_id": "mal-12",
+    "message": "سلام",
+    "raw_output": "",
+    "expected": {
+      "kind": "rejected",
+      "reason": "invalid_json"
+    }
+  }
+]

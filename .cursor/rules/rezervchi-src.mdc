@@ -1,0 +1,18 @@
+---
+description: Implementation constraints for رزروچی src student files
+globs: src/{client,references,schema,intake,metrics,recommend}.py
+alwaysApply: false
+---
+
+# Student `src` files
+
+Follow `doc/01-how-to-complete.md` for the step that matches the open file.
+
+- `client.py`: payload keys exactly `model`, `messages`, `max_completion_tokens`; one POST; no retries; cost 0.20/1.25 per MTok, 8 dp. Call `clock.now_ms()` only once before `post_json` and once after; `latency_ms` only if `transport.mode == "live"`.
+- `references.py`: boundary-aware extraction; `normalize_digits` must not remove spaces.
+- `schema.py`: Pydantic v2, `ConfigDict(extra="forbid")`; `ModelIntake` fields required-but-nullable; `IntakeRecord` defaults + `missing_fields` via `Field(default_factory=list)`.
+- `intake.py`: reject-reason order matters; never raise from `parse_model_output`; context keeps newest contiguous history under 2400 tokens.
+- `metrics.py`: unlabelled → only `schema_valid`; rates 4 dp; zero denominator → `None`.
+- `recommend.py`: reject reasons `cost` / `schema_validity` / `latency`; ties → higher intent accuracy, then lower cost, then smaller `profile_id`.
+
+Match public + sample tests; design for hidden cases with the same rules.

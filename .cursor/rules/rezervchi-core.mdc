@@ -1,0 +1,32 @@
+---
+description: Non-negotiable rules for Quera رزروچی structured-intake exam
+alwaysApply: true
+---
+
+# رزروچی exam — always obey
+
+This workspace is Quera exam **از پیام آشفته تا فرم مرتب**. Full guide: `doc/`.
+
+## Trust (always #1)
+
+**مدل فقط پیشنهاد می‌دهد و رکورد نهایی را کد خودمان می‌سازد.**
+
+- LLM JSON is a proposal only. Build trusted `IntakeRecord` in code after Pydantic + ID grounding.
+- IDs: contiguous `B-`+3 digits or `R-`+2 digits only. Normalize FA/AR digits; never glue spaced digits (`B-1  0   4` is not an id).
+- Invented ids and multi-id messages → drop id / ask clarification via `missing_fields`.
+- Third-party dep: **pydantic only** (`requirements.txt`); otherwise stdlib.
+
+## Edit scope (see `doc/05-project-structure.md`)
+
+- **Provided — do not edit:** `config.py` (caps/prices/.env), `tokens.py` (deterministic estimates), `provider.py` (live+replay transports), `runner.py` / `__main__.py` (evaluate → CSV).
+- **Implement:** `client.py` (1), `references.py`+`schema.py` (2), `intake.py` (3–4), `metrics.py`+`recommend.py` (5).
+- **Prompt:** only `student_revision.txt`. **data/** read-only (24 labelled + 24 heldout + 4 live + recordings). Add regressions in `tests/regression_cases.json`.
+
+## Evidence
+
+- `evidence/results.csv` only via `python -m src evaluate` — never hand-edit.
+- Hidden cases use new text but the same rules — no hardcoding public messages.
+
+## Deliverable
+
+ZIP roots: `src/`, `prompts/`, `tests/`, `evidence/`, `report.md`. Judge is offline (recordings); no live calls required for grading.

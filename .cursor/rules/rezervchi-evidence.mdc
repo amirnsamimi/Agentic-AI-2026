@@ -1,0 +1,12 @@
+---
+description: Prompt revision, regressions, results.csv, and report rules
+globs: "{prompts/**,tests/regression_cases.json,evidence/**,report.md}"
+alwaysApply: false
+---
+
+# Evidence & prompt revision
+
+- Change only `prompts/student_revision.txt` among prompts; keep most of schema_guided; one targeted fix from evaluate error table.
+- Never hand-edit `evidence/results.csv`; regenerate with `python -m src evaluate`.
+- Regression cases: ≥2, unique `case_id`, message not copied from `data/*_messages.jsonl`, `expected` must match grounding rules, `fixes` ≥5 words.
+- `report.md`: six sections, each ≥25 words, no TODO left.
