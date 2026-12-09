@@ -7,6 +7,7 @@ The object has exactly these four keys. Use null when a value is not stated.
   - room_rules: the user asks about a room's general rule, with no booking involved.
   - booking_policy: the user asks whether a specific booking qualifies under a room rule.
   - other: anything else.
+  When the user mentions a booking and asks if the room is open then, whether they may enter at that time, or whether guest/equipment/hours rules apply to that booking, choose booking_policy (with the matching topic). Reserve booking_status only for confirmation, cancellation, pending, or similar booking state — not for access-hours or other policy questions.
 - booking_id: a booking reference written as B- and three digits (B-104), or null.
 - room_id: a room reference written as R- and two digits (R-17), or null.
 - topic: one of "guest_access", "equipment", "access_hours", or null.

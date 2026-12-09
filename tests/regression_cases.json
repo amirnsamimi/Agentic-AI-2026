@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "case_id": "reg-01",
+    "message": "رزرو B-331 من ساعت هفت صبحه؛ اون موقع در اتاق بازه؟",
+    "expected": {
+      "intent": "booking_policy",
+      "booking_id": "B-331",
+      "room_id": null,
+      "topic": "access_hours",
+      "missing_fields": []
+    },
+    "error_category": "booking_status_confused_with_booking_policy",
+    "fixes": "Keeps access-hours questions about a concrete booking as booking_policy instead of booking_status."
+  },
+  {
+    "case_id": "reg-02",
+    "message": "B-441 یا B-442 مال منه؟ میتونم مهمون بیارم؟",
+    "expected": {
+      "intent": "booking_policy",
+      "booking_id": null,
+      "room_id": null,
+      "topic": "guest_access",
+      "missing_fields": ["booking_id"]
+    },
+    "error_category": "ambiguous_multiple_booking_ids",
+    "fixes": "Requires clarification when two booking ids appear so the trusted record never picks one at random."
+  }
+]
