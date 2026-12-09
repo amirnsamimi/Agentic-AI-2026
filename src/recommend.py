@@ -23,13 +23,22 @@ def _rejection_reasons(profile: dict, constraints: dict) -> list[str]:
     return reasons
 
 
+def _rank_key(profile: dict, constraints: dict) -> tuple:
+    """Lower is better: higher intent, then lower cost, then smaller profile_id."""
+    return (
+        -profile["intent_accuracy"],
+        worst_case_cost(profile, constraints),
+        profile["profile_id"],
+    )
+
+
 def recommend_model(profiles: list[dict], constraints: dict) -> dict:
     """Pick a profile under cost / schema / latency gates.
 
     Return shape:
       {
         "profile_id": <chosen id or None>,
-        "eligible": [<profile_id>, ...],
+        "eligible": [<profile_id>, ...],   # best-first by the ranking rules
         "rejected": {<profile_id>: [<reason>, ...], ...},
       }
     """
@@ -38,9 +47,8 @@ def recommend_model(profiles: list[dict], constraints: dict) -> dict:
 
     for profile in profiles:
         reasons = _rejection_reasons(profile, constraints)
-        profile_id = profile["profile_id"]
         if reasons:
-            rejected[profile_id] = reasons
+            rejected[profile["profile_id"]] = list(reasons)
         else:
             eligible.append(profile)
 
@@ -51,16 +59,9 @@ def recommend_model(profiles: list[dict], constraints: dict) -> dict:
             "rejected": rejected,
         }
 
-    chosen = min(
-        eligible,
-        key=lambda p: (
-            -p["intent_accuracy"],
-            worst_case_cost(p, constraints),
-            p["profile_id"],
-        ),
-    )
+    eligible.sort(key=lambda p: _rank_key(p, constraints))
     return {
-        "profile_id": chosen["profile_id"],
+        "profile_id": eligible[0]["profile_id"],
         "eligible": [p["profile_id"] for p in eligible],
         "rejected": rejected,
     }
